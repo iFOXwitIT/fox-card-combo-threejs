@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mo Better - Deck Builder</title>
+  <link rel="stylesheet" href="/src/styles.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    
+    <div id="game-ui">
+      <!-- Enemy Area -->
+      <div id="enemy-area">
+        <div id="enemy-name"></div>
+        <div id="enemy-hp-bar">
+          <div id="enemy-hp-fill"></div>
+          <span id="enemy-hp-text"></span>
+        </div>
+        <div id="enemy-intent">
+          <span id="intent-icon"></span>
+          <span id="intent-value"></span>
+        </div>
+        <div id="enemy-shield" class="hidden">
+          <span>🛡️</span>
+          <span id="enemy-shield-value"></span>
+        </div>
+      </div>
+      
+      <!-- Momentum Meter -->
+      <div id="momentum-meter">
+        <div id="momentum-label">MOMENTUM</div>
+        <div id="momentum-bar">
+          <div id="momentum-fill"></div>
+          <div id="momentum-preview"></div>
+        </div>
+        <div id="momentum-text">0</div>
+        <div id="combine-ready" class="hidden">COMBINE READY!</div>
+      </div>
+      
+      <!-- Player Area -->
+      <div id="player-area">
+        <div id="player-hp-bar">
+          <div id="player-hp-fill"></div>
+          <span id="player-hp-text"></span>
+        </div>
+        <div id="player-shield" class="hidden">
+          <span>🛡️</span>
+          <span id="player-shield-value"></span>
+        </div>
+      </div>
+      
+      <!-- Game Info -->
+      <div id="deck-info">
+        <div id="draw-pile">
+          <span id="draw-count">0</span>
+          <span>Draw</span>
+        </div>
+        <div id="discard-pile">
+          <span id="discard-count">0</span>
+          <span>Discard</span>
+        </div>
+      </div>
+      
+      <!-- End Turn Button -->
+      <button id="end-turn-btn">End Turn</button>
+      
+      <!-- Card Action Panel (shown when card is selected) -->
+      <div id="card-action-panel" class="hidden">
+        <button id="play-card-btn">Play Card</button>
+        <button id="combine-card-btn">Combine</button>
+        <button id="cancel-select-btn">Cancel</button>
+      </div>
+      
+      <!-- Combine Mode Indicator -->
+      <div id="combine-mode" class="hidden">
+        <span>Pick a card to combine with</span>
+        <button id="cancel-combine">Cancel</button>
+      </div>
+      
+      <!-- Discovery Popup -->
+      <div id="discovery-popup" class="hidden">
+        <div id="discovery-content">
+          <div id="eureka-text">EUREKA!</div>
+          <div id="combo-name"></div>
+          <div id="combo-description"></div>
+          <div id="momentum-bonus">+4 Momentum</div>
+        </div>
+      </div>
+      
+      <!-- Toast Container -->
+      <div id="toast-container"></div>
+      
+      <!-- Game Over / Victory Screen -->
+      <div id="game-end-screen" class="hidden">
+        <div id="game-end-title"></div>
+        <div id="game-end-stats"></div>
+        <button id="play-again-btn">Play Again</button>
+      </div>
+    </div>
+  </div>
+  
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
